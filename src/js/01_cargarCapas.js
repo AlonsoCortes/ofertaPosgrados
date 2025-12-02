@@ -51,7 +51,34 @@ export function cargarCapas(map) {
         'circle-stroke-width': 0.1,
         'circle-stroke-color': '#000000ff'
         }
+    })
+    // === Popup para la capa SNP ===
+    map.on('click', 'snp_layer', (e) => {
+      const propiedades = e.features[0].properties;
+
+      // Construcción del contenido del popup
+      const contenido = `
+        <strong>Programa:</strong> ${propiedades.PROGRAMA || "N/A"}<br>
+        <strong>Institución:</strong> ${propiedades.INSTITUCION || "N/A"}<br>    
+        
+      `;
+
+      new maplibregl.Popup()
+        .setLngLat(e.lngLat)
+        .setHTML(contenido)
+        .addTo(map);
     });
+
+    // Cambiar cursor a "pointer" cuando pase sobre un punto
+    map.on('mouseenter', 'snp_layer', () => {
+      map.getCanvas().style.cursor = 'pointer';
+    });
+    map.on('mouseleave', 'snp_layer', () => {
+      map.getCanvas().style.cursor = '';
+    });
+
+    
+    ;
 
 
 
